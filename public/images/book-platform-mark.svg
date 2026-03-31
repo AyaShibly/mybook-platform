@@ -1,0 +1,10 @@
+<svg width="160" height="160" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="8" y="8" width="144" height="144" rx="36" fill="#F7F2E8"/>
+  <rect x="8" y="8" width="144" height="144" rx="36" stroke="#DDD2C0" stroke-width="2"/>
+  <path d="M48 48C48 43.5817 51.5817 40 56 40H76V114H56C51.5817 114 48 117.582 48 122V48Z" fill="#1F3F58"/>
+  <path d="M112 48C112 43.5817 108.418 40 104 40H84V114H104C108.418 114 112 117.582 112 122V48Z" fill="#7D4E2D"/>
+  <path d="M48 122C48 117.582 51.5817 114 56 114H76V122H48Z" fill="#173246"/>
+  <path d="M112 122C112 117.582 108.418 114 104 114H84V122H112Z" fill="#633D23"/>
+  <circle cx="80" cy="76" r="10" fill="#F4E2C1"/>
+  <text x="80" y="138" text-anchor="middle" font-family="Georgia, serif" font-size="18" font-weight="700" fill="#1F3F58">BP</text>
+</svg>

@@ -1,26 +1,135 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --bg: #e6e3da;
+  --surface: #fffdfa;
+  --paper: #f8f6ef;
+  --surface-muted: #f4ede2;
+  --fg: #1c1b18;
+  --text-muted: #555049;
+  --line: #ded4c3;
+  --brand: #7d4e2d;
+  --brand-strong: #633d23;
+  --accent: #1f3f58;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  background-image:
+    linear-gradient(90deg, rgba(30, 27, 22, 0.05) 0, rgba(30, 27, 22, 0.05) 56%, transparent 56%),
+    linear-gradient(180deg, #ece9df 0%, #e5e2d8 100%);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  letter-spacing: -0.015em;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: #ead7bd;
+  color: #2f2218;
+}
+
+.page-shell {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 80rem;
+  padding-inline: 1rem;
+}
+
+.surface {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow:
+    0 1px 0 rgba(20, 18, 14, 0.02),
+    0 12px 30px rgba(49, 36, 20, 0.05);
+}
+
+.title-gradient {
+  background: linear-gradient(95deg, #2a3f4f 0%, #7d4e2d 55%, #98633a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.reading-shell {
+  box-shadow: 0 24px 60px rgba(23, 20, 14, 0.16);
+}
+
+.rail-icon {
+  display: inline-flex;
+  height: 38px;
+  width: 38px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  color: #4f4a42;
+  transition: 180ms ease;
+}
+
+.rail-icon:hover {
+  background: #ece6da;
+  color: #241f1a;
+}
+
+.rail-icon-active {
+  background: #e76a74;
+  color: #ffffff;
+}
+
+.pill-btn {
+  border-radius: 999px;
+  background: #232636;
+  padding: 0.52rem 1rem;
+  color: #fff;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.pill-btn:hover {
+  background: #191c2b;
+}
+
+.pill-btn-light {
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #fff;
+  padding: 0.52rem 1rem;
+  color: #2d2b29;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+@keyframes enter-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-enter-up {
+  animation: enter-up 500ms ease forwards;
+}
+
+.reader-content::selection {
+  background: #cfe3ff;
+  color: #0f172a;
+}
+
+.reader-content.reader-dark::selection {
+  background: #fde68a;
+  color: #1f2937;
 }

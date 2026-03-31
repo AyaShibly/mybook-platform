@@ -3,18 +3,31 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "check:mongodb": "node scripts/check-mongo-replicaset.mjs || echo [MongoDB Check] skipped",
+    "check:mongodb:win": "powershell -ExecutionPolicy Bypass -File scripts/verify-mongo.ps1",
+    "seed:content": "node scripts/seed-content.mjs",
+    "rbac:bootstrap": "node scripts/bootstrap-rbac.mjs",
+    "rbac:set-role": "node scripts/set-user-role.mjs",
+    "rbac:verify": "node scripts/verify-rbac.mjs",
+    "dev": "npm run check:mongodb && next dev",
+    "build": "npm run check:mongodb && next build",
     "start": "next start",
     "lint": "eslint"
   },
   "dependencies": {
+    "@prisma/client": "^6.19.2",
+    "@tanstack/react-query": "^5.95.2",
+    "bcryptjs": "^3.0.3",
+    "jsonwebtoken": "^9.0.3",
+    "mongodb": "^7.1.1",
     "next": "16.2.1",
+    "prisma": "^6.19.2",
     "react": "19.2.4",
     "react-dom": "19.2.4"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
+    "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
