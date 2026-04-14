@@ -1,4 +1,4 @@
-﻿export default function StatsCards({ stats }: { stats: Record<string, number> }) {
+export default function StatsCards({ stats }: { stats: Record<string, number> }) {
   return (
     <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
       {Object.entries(stats).map(([key, value]) => (

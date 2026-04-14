@@ -38,11 +38,14 @@ export default function NewsPage() {
 
   return (
     <main className="page-shell space-y-6 py-10">
-      <section className="space-y-2">
+      <section className="surface rounded-3xl p-6 md:p-8">
         <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--brand)]">News</p>
-        <h1 className="font-[var(--font-heading)] text-4xl font-semibold">Publishing Updates</h1>
+        <h1 className="mt-2 font-[var(--font-heading)] text-4xl font-semibold text-[var(--accent)] md:text-5xl">Publishing Updates</h1>
+        <p className="mt-3 max-w-2xl text-sm text-[var(--text-muted)]">Follow announcements and platform updates from publishing and editorial teams.</p>
+        <div className="mt-5">
+          <SearchBar value={search} onChange={setSearch} placeholder="Search news" />
+        </div>
       </section>
-      <SearchBar value={search} onChange={setSearch} placeholder="Search news" />
       {loading ? <Loader label="Loading news..." /> : null}
       {error ? <EmptyState title="Could Not Load News" description={error} /> : null}
       {!loading && !error ? <NewsList items={items} /> : null}

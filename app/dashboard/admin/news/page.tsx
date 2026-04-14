@@ -1,4 +1,4 @@
-﻿'use client'
+'use client'
 
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
@@ -6,7 +6,10 @@ import DashboardHeader from '@/components/layout/DashboardHeader'
 import EmptyState from '@/components/ui/EmptyState'
 import Loader from '@/components/ui/Loader'
 
-interface News { id: string; title: string }
+interface News {
+  id: string
+  title: string
+}
 
 export default function AdminNewsPage() {
   const [items, setItems] = useState<News[]>([])
@@ -53,35 +56,25 @@ export default function AdminNewsPage() {
       <DashboardHeader title="Manage News" subtitle="Publish and review platform news updates." />
 
       <div>
-        <Link href="/dashboard/admin/news/create" className="rounded-full bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-white hover:bg-[#173246]">
+        <Link href="/dashboard/admin/news/create" className="btn-primary inline-flex">
           + Add New News
         </Link>
       </div>
 
       {loading ? <Loader label="Loading news items..." /> : null}
 
-      {!loading && items.length === 0 ? (
-        <EmptyState title="No News Items Yet" description="Create your first news item from the button above." />
-      ) : null}
+      {!loading && items.length === 0 ? <EmptyState title="No News Items Yet" description="Create your first news item from the button above." /> : null}
 
       {status ? <p className="text-sm text-[var(--text-muted)]">{status}</p> : null}
 
       {items.map((news) => (
         <article key={news.id} className="surface flex flex-wrap items-start justify-between gap-3 rounded-2xl p-4">
-          <p className="font-semibold">{news.title}</p>
+          <p className="font-semibold text-[var(--accent)]">{news.title}</p>
           <div className="flex items-center gap-2">
-            <Link
-              href={`/dashboard/admin/news/${news.id}/edit`}
-              className="rounded-full border border-[var(--line)] px-3 py-1.5 text-xs font-semibold text-[var(--accent)] hover:bg-[var(--surface-muted)]"
-            >
+            <Link href={`/dashboard/admin/news/${news.id}/edit`} className="btn-secondary px-3 py-1.5 text-xs">
               Edit
             </Link>
-            <button
-              type="button"
-              disabled={deletingId === news.id}
-              onClick={() => onDelete(news.id)}
-              className="rounded-full border border-red-200 px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-50 disabled:opacity-70"
-            >
+            <button type="button" disabled={deletingId === news.id} onClick={() => onDelete(news.id)} className="btn-danger px-3 py-1.5 text-xs disabled:opacity-70">
               {deletingId === news.id ? 'Deleting...' : 'Delete'}
             </button>
           </div>

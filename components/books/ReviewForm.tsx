@@ -38,33 +38,20 @@ export default function ReviewForm({ bookId, onSuccess }: { bookId: string; onSu
   }
 
   return (
-    <form onSubmit={onSubmit} className="surface space-y-3 rounded-2xl p-4">
+    <form onSubmit={onSubmit} className="surface space-y-3 rounded-2xl p-5">
       <h3 className="font-[var(--font-heading)] text-xl font-semibold text-[var(--accent)]">Leave a Review</h3>
-      <select
-        value={rating}
-        onChange={(e) => setRating(Number(e.target.value))}
-        className="rounded-xl border border-[var(--line)] bg-[var(--surface)] px-3 py-2.5 text-sm outline-none transition focus:border-[var(--accent)]"
-      >
+      <select value={rating} onChange={(e) => setRating(Number(e.target.value))} className="form-select w-full">
         {[5, 4, 3, 2, 1].map((value) => (
-          <option key={value} value={value}>{value} stars</option>
+          <option key={value} value={value}>
+            {value} stars
+          </option>
         ))}
       </select>
-      <textarea
-        value={comment}
-        onChange={(e) => setComment(e.target.value)}
-        className="w-full rounded-xl border border-[var(--line)] bg-[var(--surface)] px-3 py-2.5 text-sm outline-none transition focus:border-[var(--accent)]"
-        rows={4}
-        required
-      />
-      <button
-        disabled={submitting}
-        className="rounded-full bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-white hover:bg-[#173246] disabled:opacity-70"
-      >
+      <textarea value={comment} onChange={(e) => setComment(e.target.value)} className="form-textarea" rows={4} required />
+      <button disabled={submitting} className="btn-primary disabled:opacity-70">
         {submitting ? 'Submitting...' : 'Submit Review'}
       </button>
-      {status ? (
-        <p className={`text-sm ${isError ? 'text-red-700' : 'text-green-700'}`}>{status}</p>
-      ) : null}
+      {status ? <p className={`text-sm ${isError ? 'text-[var(--danger)]' : 'text-[var(--success)]'}`}>{status}</p> : null}
     </form>
   )
 }

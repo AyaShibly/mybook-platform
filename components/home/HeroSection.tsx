@@ -1,68 +1,68 @@
-﻿'use client'
+'use client'
 
 import Link from 'next/link'
-import { useMemo, useState } from 'react'
 import { useAuthUser } from '@/hooks/useAuth'
 
+const HIGHLIGHTS = [
+  { label: 'Books Curated', value: '2k+' },
+  { label: 'Monthly Readers', value: '12k+' },
+  { label: 'Editorial Notes', value: '350+' },
+]
+
 export default function HeroSection() {
-  const [tilt, setTilt] = useState({ x: 0, y: 0 })
   const { data: user } = useAuthUser()
 
-  const transformStyle = useMemo(
-    () => ({ transform: `perspective(900px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)` }),
-    [tilt],
-  )
-
   return (
-    <section className="surface overflow-hidden rounded-3xl">
-      <div className="grid gap-8 p-6 md:grid-cols-[1.25fr_0.75fr] md:p-10">
-        <div className="space-y-5">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--brand)]">Editorial Book Platform</p>
-          <h1 className="max-w-3xl font-[var(--font-heading)] text-4xl leading-tight md:text-5xl">
-            Discover books with clarity, context, and confidence.
+    <section className="relative overflow-hidden rounded-3xl border border-[var(--line)] bg-[linear-gradient(145deg,var(--surface)_0%,var(--paper)_100%)] text-[var(--fg)] shadow-[0_16px_34px_rgba(33,29,24,0.1)]">
+      <div className="pointer-events-none absolute -left-20 top-[-140px] h-[360px] w-[360px] rounded-full bg-[radial-gradient(circle,rgba(47,66,88,0.1)_0%,transparent_70%)]" />
+      <div className="pointer-events-none absolute -right-24 bottom-[-140px] h-[360px] w-[360px] rounded-full bg-[radial-gradient(circle,rgba(47,66,88,0.08)_0%,transparent_72%)]" />
+
+      <div className="relative grid gap-8 p-6 md:grid-cols-[1.15fr_0.85fr] md:gap-10 md:p-10">
+        <div className="space-y-6">
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--brand)]">Editorial Book Platform</p>
+          <h1 className="max-w-3xl font-[var(--font-heading)] text-4xl leading-[1.05] md:text-6xl">
+            The more that you read, the more things you will know.
           </h1>
-          <p className="max-w-2xl text-base leading-7 text-[var(--text-muted)]">
-            Book Platform helps readers explore titles, follow insights, and track publishing news in one structured reading experience.
+          <p className="max-w-xl text-base leading-7 text-[var(--text-muted)]">
+            Discover thoughtful books, refined categories, and beautifully presented editorial content in a premium bookstore experience.
           </p>
-          <div className="flex flex-wrap items-center gap-3">
-            <Link href="/books" className="rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#173246]">
+
+          <div className="flex flex-wrap gap-3 pt-1">
+            <Link href="/books" className="btn-primary">
               Explore Books
             </Link>
             {!user ? (
-              <Link href="/register" className="rounded-full border border-[var(--line)] bg-[var(--surface)] px-5 py-2.5 text-sm font-semibold text-[var(--accent)] hover:bg-[var(--surface-muted)]">
+              <Link href="/register" className="btn-secondary">
                 Create Account
               </Link>
-            ) : null}
+            ) : (
+              <Link href="/dashboard" className="btn-secondary">
+                Open Dashboard
+              </Link>
+            )}
+          </div>
+
+          <div className="grid gap-3 sm:grid-cols-3">
+            {HIGHLIGHTS.map((item) => (
+              <article key={item.label} className="surface-muted rounded-xl p-3">
+                <p className="font-[var(--font-heading)] text-2xl text-[var(--accent)]">{item.value}</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--text-muted)]">{item.label}</p>
+              </article>
+            ))}
           </div>
         </div>
 
-        <aside className="grid gap-3">
-          <article
-            className="group rounded-2xl border border-[var(--line)] bg-[var(--paper)] p-4 transition"
-            onMouseMove={(event) => {
-              const rect = event.currentTarget.getBoundingClientRect()
-              const x = ((event.clientY - rect.top) / rect.height - 0.5) * -8
-              const y = ((event.clientX - rect.left) / rect.width - 0.5) * 8
-              setTilt({ x, y })
-            }}
-            onMouseLeave={() => setTilt({ x: 0, y: 0 })}
-          >
+        <aside className="flex items-end">
+          <article className="surface-muted w-full rounded-2xl p-4">
             <div className="overflow-hidden rounded-xl border border-[var(--line)]">
-              <img
-                src="/images/hero-books.svg"
-                alt="Open book visual"
-                style={transformStyle}
-                className="h-44 w-full origin-center object-cover transition duration-300 group-hover:scale-[1.03]"
-              />
+              <img src="/assets/hero-books-pile.jpeg" alt="Bookstore reading visual" className="h-64 w-full object-cover md:h-[22rem]" />
             </div>
-            <p className="mt-3 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--brand)]">Interactive Preview</p>
-            <p className="mt-2 text-sm text-[var(--text-muted)]">
-              Move your cursor over the image to interact with the featured reading scene.
-            </p>
-          </article>
-          <article className="rounded-2xl border border-[var(--line)] bg-[var(--paper)] p-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--brand)]">Member Benefits</p>
-            <p className="mt-2 text-sm text-[var(--text-muted)]">Members can comment, rate books, submit interests, and access protected content pages.</p>
+            <div className="mt-4 rounded-xl border border-[var(--line)] bg-[var(--surface)] p-3">
+              <p className="text-sm font-semibold text-[var(--accent)]">Read with intention</p>
+              <p className="mt-1 text-sm leading-6 text-[var(--text-muted)]">
+                A calm premium reading flow inspired by modern editorial bookstores.
+              </p>
+            </div>
           </article>
         </aside>
       </div>

@@ -31,17 +31,22 @@ export default function FavoritesPage() {
   }, [])
 
   return (
-    <main className="mx-auto max-w-6xl space-y-6 px-4 py-10">
-      <h1 className="text-3xl font-bold text-slate-900">My Favorites</h1>
+    <main className="page-shell space-y-6 py-10">
+      <section className="surface rounded-3xl p-6 md:p-8">
+        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--brand)]">Your Library</p>
+        <h1 className="mt-2 font-[var(--font-heading)] text-4xl font-semibold text-[var(--accent)]">My Favorites</h1>
+        <p className="mt-2 text-sm text-[var(--text-muted)]">Saved books appear here so you can quickly return to what matters.</p>
+      </section>
+
       {favorites.length === 0 ? (
-        <p className="text-slate-500">No favorite books yet.</p>
+        <article className="surface-muted rounded-2xl p-7 text-sm text-[var(--text-muted)]">No favorite books yet.</article>
       ) : (
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {favorites.map((item) => (
-            <article key={item.id} className="rounded-lg border border-slate-200 bg-white p-4">
-              <h3 className="font-semibold text-slate-900">{item.book.title}</h3>
-              <p className="mt-1 text-sm text-slate-600">{item.book.author}</p>
-              <Link href={`/books/${item.book.id}`} className="mt-3 inline-block text-sm text-amber-700 hover:underline">
+            <article key={item.id} className="surface rounded-2xl p-4">
+              <h3 className="font-[var(--font-heading)] text-2xl text-[var(--accent)]">{item.book.title}</h3>
+              <p className="mt-1 text-sm text-[var(--text-muted)]">{item.book.author}</p>
+              <Link href={`/books/${item.book.id}`} className="btn-secondary mt-3 inline-block">
                 Open book
               </Link>
             </article>

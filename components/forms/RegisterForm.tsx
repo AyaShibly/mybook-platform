@@ -92,7 +92,7 @@ export default function RegisterForm() {
 
       <button
         disabled={loading}
-        className="w-full rounded-xl bg-[var(--brand)] px-4 py-2.5 font-semibold text-white transition hover:bg-[var(--brand-strong)] disabled:cursor-not-allowed disabled:opacity-70"
+        className="w-full rounded-xl bg-[var(--brand)] px-4 py-2.5 font-semibold text-white transition hover:bg-[#3a5068] active:bg-[#48627e] disabled:cursor-not-allowed disabled:opacity-70"
       >
         {loading ? 'Creating account...' : 'Register'}
       </button>

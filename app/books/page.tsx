@@ -71,28 +71,28 @@ export default function BooksPage() {
 
   return (
     <main className="page-shell space-y-6 py-10">
-      <section className="space-y-2">
+      <section className="overflow-hidden rounded-3xl border border-[var(--line)] bg-[linear-gradient(145deg,var(--surface),var(--paper))] p-6 md:p-8">
         <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--brand)]">Books Library</p>
-        <h1 className="font-[var(--font-heading)] text-4xl font-semibold">Discover Books</h1>
-        <p className="text-[var(--text-muted)]">Search, filter, and explore your next favorite read. {total > 0 ? `${total} books found.` : ''}</p>
-      </section>
+        <h1 className="mt-2 font-[var(--font-heading)] text-4xl font-semibold text-[var(--accent)] md:text-5xl">Discover Books</h1>
+        <p className="mt-3 text-[var(--text-muted)]">Search, filter, and explore your next favorite read. {total > 0 ? `${total} books found.` : ''}</p>
 
-      <section className="surface grid gap-3 rounded-2xl p-4 md:grid-cols-[1fr_220px]">
-        <BookSearch
-          value={search}
-          onChange={(value) => {
-            setPage(1)
-            setSearch(value)
-          }}
-        />
-        <BookFilter
-          value={category}
-          options={categories}
-          onChange={(value) => {
-            setPage(1)
-            setCategory(value)
-          }}
-        />
+        <section className="mt-5 grid gap-3 md:grid-cols-[1fr_240px]">
+          <BookSearch
+            value={search}
+            onChange={(value) => {
+              setPage(1)
+              setSearch(value)
+            }}
+          />
+          <BookFilter
+            value={category}
+            options={categories}
+            onChange={(value) => {
+              setPage(1)
+              setCategory(value)
+            }}
+          />
+        </section>
       </section>
 
       {loading ? <Loader label="Loading books..." /> : null}
@@ -100,21 +100,13 @@ export default function BooksPage() {
       {!loading && !error ? <BookList books={books} /> : null}
 
       <section className="flex items-center justify-between">
-        <button
-          onClick={() => setPage((old) => Math.max(1, old - 1))}
-          disabled={page <= 1}
-          className="rounded-full border border-[var(--line)] bg-[var(--surface)] px-4 py-2 text-sm text-[var(--accent)] disabled:opacity-50"
-        >
+        <button onClick={() => setPage((old) => Math.max(1, old - 1))} disabled={page <= 1} className="btn-secondary disabled:opacity-50">
           Previous
         </button>
-        <p className="text-sm text-[var(--text-muted)]">
+        <p className="text-sm font-medium text-[var(--text-muted)]">
           Page {page} of {totalPages}
         </p>
-        <button
-          onClick={() => setPage((old) => Math.min(totalPages, old + 1))}
-          disabled={page >= totalPages}
-          className="rounded-full border border-[var(--line)] bg-[var(--surface)] px-4 py-2 text-sm text-[var(--accent)] disabled:opacity-50"
-        >
+        <button onClick={() => setPage((old) => Math.min(totalPages, old + 1))} disabled={page >= totalPages} className="btn-secondary disabled:opacity-50">
           Next
         </button>
       </section>

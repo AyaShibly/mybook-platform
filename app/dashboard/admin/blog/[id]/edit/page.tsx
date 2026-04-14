@@ -14,6 +14,19 @@ interface BlogDetailsApiResponse {
   message?: string
 }
 
+async function parseBlogDetailsResponse(response: Response): Promise<BlogDetailsApiResponse> {
+  const contentType = response.headers.get('content-type') ?? ''
+  if (!contentType.includes('application/json')) {
+    const raw = await response.text()
+    if (raw.trimStart().startsWith('<!DOCTYPE')) {
+      throw new Error('Received HTML instead of API JSON. Verify /api/blog route and auth/redirects.')
+    }
+    throw new Error('Server returned an invalid response format.')
+  }
+
+  return (await response.json()) as BlogDetailsApiResponse
+}
+
 export default function EditBlogPage() {
   const params = useParams<{ id: string }>()
   const [blog, setBlog] = useState<Blog | null>(null)
@@ -25,7 +38,7 @@ export default function EditBlogPage() {
 
     fetch(`/api/blog/${params.id}`, { cache: 'no-store' })
       .then(async (response) => {
-        const payload = (await response.json()) as BlogDetailsApiResponse
+        const payload = await parseBlogDetailsResponse(response)
         if (!response.ok || !payload.success || !payload.data?.blog) {
           throw new Error(payload.message || 'Could not load blog')
         }

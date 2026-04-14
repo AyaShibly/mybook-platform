@@ -1,4 +1,4 @@
-﻿'use client'
+'use client'
 
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
@@ -58,16 +58,14 @@ export default function AdminBooksPage() {
       <DashboardHeader title="Manage Books" subtitle="Create and review books available on the platform." />
 
       <div>
-        <Link href="/dashboard/admin/books/create" className="rounded-full bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-white hover:bg-[#173246]">
+        <Link href="/dashboard/admin/books/create" className="btn-primary inline-flex">
           + Add New Book
         </Link>
       </div>
 
       {loading ? <Loader label="Loading books..." /> : null}
 
-      {!loading && books.length === 0 ? (
-        <EmptyState title="No Books Yet" description="Create your first book from the button above." />
-      ) : null}
+      {!loading && books.length === 0 ? <EmptyState title="No Books Yet" description="Create your first book from the button above." /> : null}
 
       {status ? <p className="text-sm text-[var(--text-muted)]">{status}</p> : null}
 
@@ -75,22 +73,16 @@ export default function AdminBooksPage() {
         {books.map((book) => (
           <article key={book.id} className="surface flex flex-wrap items-start justify-between gap-3 rounded-2xl p-4">
             <div>
-              <p className="font-semibold">{book.title}</p>
-              <p className="text-sm text-[var(--text-muted)]">{book.author} • {book.category}</p>
+              <p className="font-semibold text-[var(--accent)]">{book.title}</p>
+              <p className="text-sm text-[var(--text-muted)]">
+                {book.author} • {book.category}
+              </p>
             </div>
             <div className="flex items-center gap-2">
-              <Link
-                href={`/dashboard/admin/books/${book.id}/edit`}
-                className="rounded-full border border-[var(--line)] px-3 py-1.5 text-xs font-semibold text-[var(--accent)] hover:bg-[var(--surface-muted)]"
-              >
+              <Link href={`/dashboard/admin/books/${book.id}/edit`} className="btn-secondary px-3 py-1.5 text-xs">
                 Edit
               </Link>
-              <button
-                type="button"
-                disabled={deletingId === book.id}
-                onClick={() => onDelete(book.id)}
-                className="rounded-full border border-red-200 px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-50 disabled:opacity-70"
-              >
+              <button type="button" disabled={deletingId === book.id} onClick={() => onDelete(book.id)} className="btn-danger px-3 py-1.5 text-xs disabled:opacity-70">
                 {deletingId === book.id ? 'Deleting...' : 'Delete'}
               </button>
             </div>

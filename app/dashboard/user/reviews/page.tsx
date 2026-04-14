@@ -51,15 +51,12 @@ export default function UserReviewsDashboardPage() {
 
       {!loading && error ? (
         <article className="surface rounded-2xl p-5">
-          <p className="text-sm text-red-700">{error}</p>
+          <p className="text-sm text-[var(--danger)]">{error}</p>
         </article>
       ) : null}
 
       {!loading && !error && reviews.length === 0 ? (
-        <EmptyState
-          title="No Reviews Yet"
-          description="You have not submitted any reviews yet. Start from the books page."
-        />
+        <EmptyState title="No Reviews Yet" description="You have not submitted any reviews yet. Start from the books page." />
       ) : null}
 
       {!loading && !error && reviews.length > 0 ? (
@@ -71,10 +68,7 @@ export default function UserReviewsDashboardPage() {
                   {review.book?.title ?? 'Book'} • {review.rating}/5
                 </p>
                 {review.book?.id ? (
-                  <Link
-                    href={`/books/${review.book.id}`}
-                    className="rounded-full border border-[var(--line)] px-3 py-1 text-xs font-semibold text-[var(--accent)] hover:bg-[var(--surface-muted)]"
-                  >
+                  <Link href={`/books/${review.book.id}`} className="btn-secondary px-3 py-1 text-xs">
                     View Book
                   </Link>
                 ) : null}

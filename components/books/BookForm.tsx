@@ -1,4 +1,4 @@
-﻿'use client'
+'use client'
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
@@ -66,38 +66,38 @@ export default function BookForm({
 
   return (
     <form onSubmit={onSubmit} className="surface space-y-4 rounded-2xl p-5">
-      <h2 className="font-[var(--font-heading)] text-2xl font-semibold">Book Details</h2>
+      <h2 className="font-[var(--font-heading)] text-2xl font-semibold text-[var(--accent)]">Book Details</h2>
 
       <div className="space-y-1.5">
-        <label htmlFor="book-title" className="text-sm font-semibold text-[var(--text-muted)]">Title</label>
-        <input id="book-title" value={title} onChange={(e) => setTitle(e.target.value)} className="w-full rounded-xl border border-[var(--line)] bg-[var(--surface)] px-3 py-2.5 outline-none focus:border-[var(--accent)]" required />
+        <label htmlFor="book-title" className="form-label">Title</label>
+        <input id="book-title" value={title} onChange={(e) => setTitle(e.target.value)} className="form-input" required />
       </div>
 
       <div className="space-y-1.5">
-        <label htmlFor="book-author" className="text-sm font-semibold text-[var(--text-muted)]">Author</label>
-        <input id="book-author" value={author} onChange={(e) => setAuthor(e.target.value)} className="w-full rounded-xl border border-[var(--line)] bg-[var(--surface)] px-3 py-2.5 outline-none focus:border-[var(--accent)]" required />
+        <label htmlFor="book-author" className="form-label">Author</label>
+        <input id="book-author" value={author} onChange={(e) => setAuthor(e.target.value)} className="form-input" required />
       </div>
 
       <div className="space-y-1.5">
-        <label htmlFor="book-category" className="text-sm font-semibold text-[var(--text-muted)]">Category</label>
-        <input id="book-category" value={category} onChange={(e) => setCategory(e.target.value)} className="w-full rounded-xl border border-[var(--line)] bg-[var(--surface)] px-3 py-2.5 outline-none focus:border-[var(--accent)]" required />
+        <label htmlFor="book-category" className="form-label">Category</label>
+        <input id="book-category" value={category} onChange={(e) => setCategory(e.target.value)} className="form-input" required />
       </div>
 
       <div className="space-y-1.5">
-        <label htmlFor="book-image" className="text-sm font-semibold text-[var(--text-muted)]">Image URL</label>
-        <input id="book-image" value={image} onChange={(e) => setImage(e.target.value)} placeholder="https://..." className="w-full rounded-xl border border-[var(--line)] bg-[var(--surface)] px-3 py-2.5 outline-none focus:border-[var(--accent)]" required />
+        <label htmlFor="book-image" className="form-label">Image URL</label>
+        <input id="book-image" value={image} onChange={(e) => setImage(e.target.value)} placeholder="https://..." className="form-input" required />
       </div>
 
       <div className="space-y-1.5">
-        <label htmlFor="book-description" className="text-sm font-semibold text-[var(--text-muted)]">Description</label>
-        <textarea id="book-description" value={description} onChange={(e) => setDescription(e.target.value)} rows={5} className="w-full rounded-xl border border-[var(--line)] bg-[var(--surface)] px-3 py-2.5 outline-none focus:border-[var(--accent)]" required />
+        <label htmlFor="book-description" className="form-label">Description</label>
+        <textarea id="book-description" value={description} onChange={(e) => setDescription(e.target.value)} rows={5} className="form-textarea" required />
       </div>
 
-      <button disabled={submitting} className="rounded-xl bg-[var(--accent)] px-4 py-2 font-semibold text-white hover:bg-[#173246] disabled:opacity-70">
+      <button disabled={submitting} className="btn-primary disabled:opacity-70">
         {submitting ? 'Saving...' : submitLabel}
       </button>
 
-      {status ? <p className={`text-sm ${isError ? 'text-red-700' : 'text-green-700'}`}>{status}</p> : null}
+      {status ? <p className={`text-sm ${isError ? 'text-[var(--danger)]' : 'text-[var(--success)]'}`}>{status}</p> : null}
     </form>
   )
 }

@@ -37,42 +37,29 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="surface space-y-4 rounded-3xl p-7">
-      <input
-        value={name}
-        onChange={(e) => setName(e.target.value)}
-        placeholder="Name"
-        className="w-full rounded-xl border border-[var(--line)] bg-[var(--surface)] px-4 py-2.5 outline-none transition focus:border-[var(--accent)]"
-        required
-      />
-      <input
-        type="email"
-        value={email}
-        onChange={(e) => setEmail(e.target.value)}
-        placeholder="Email"
-        className="w-full rounded-xl border border-[var(--line)] bg-[var(--surface)] px-4 py-2.5 outline-none transition focus:border-[var(--accent)]"
-        required
-      />
-      <input
-        value={subject}
-        onChange={(e) => setSubject(e.target.value)}
-        placeholder="Subject"
-        className="w-full rounded-xl border border-[var(--line)] bg-[var(--surface)] px-4 py-2.5 outline-none transition focus:border-[var(--accent)]"
-        required
-      />
-      <textarea
-        value={message}
-        onChange={(e) => setMessage(e.target.value)}
-        placeholder="Message"
-        rows={5}
-        className="w-full rounded-xl border border-[var(--line)] bg-[var(--surface)] px-4 py-2.5 outline-none transition focus:border-[var(--accent)]"
-        required
-      />
+    <form onSubmit={onSubmit} className="surface space-y-4 rounded-3xl p-7 md:p-8">
+      <div className="space-y-1.5">
+        <label htmlFor="contact-name" className="form-label">Name</label>
+        <input id="contact-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Name" className="form-input" required />
+      </div>
+
+      <div className="space-y-1.5">
+        <label htmlFor="contact-email" className="form-label">Email</label>
+        <input id="contact-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" className="form-input" required />
+      </div>
+
+      <div className="space-y-1.5">
+        <label htmlFor="contact-subject" className="form-label">Subject</label>
+        <input id="contact-subject" value={subject} onChange={(e) => setSubject(e.target.value)} placeholder="Subject" className="form-input" required />
+      </div>
+
+      <div className="space-y-1.5">
+        <label htmlFor="contact-message" className="form-label">Message</label>
+        <textarea id="contact-message" value={message} onChange={(e) => setMessage(e.target.value)} placeholder="Message" rows={5} className="form-textarea" required />
+      </div>
+
       {status ? <p className="text-sm text-[var(--text-muted)]">{status}</p> : null}
-      <button
-        disabled={loading}
-        className="rounded-xl bg-[var(--accent)] px-5 py-2.5 font-semibold text-white transition hover:bg-[#173246] disabled:opacity-70"
-      >
+      <button disabled={loading} className="btn-primary disabled:opacity-70">
         {loading ? 'Sending...' : 'Send Message'}
       </button>
     </form>

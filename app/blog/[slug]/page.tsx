@@ -9,7 +9,21 @@ import type { Blog } from '@/types/blog'
 
 interface BlogResponse {
   success: boolean
+  message?: string
   data?: Blog
+}
+
+async function parseBlogResponse(response: Response): Promise<BlogResponse> {
+  const contentType = response.headers.get('content-type') ?? ''
+  if (!contentType.includes('application/json')) {
+    const raw = await response.text()
+    if (raw.trimStart().startsWith('<!DOCTYPE')) {
+      throw new Error('Received HTML instead of API JSON. Verify /api/blog route and auth/redirects.')
+    }
+    throw new Error('Server returned an invalid response format.')
+  }
+
+  return (await response.json()) as BlogResponse
 }
 
 export default function BlogDetailsPage() {
@@ -24,12 +38,12 @@ export default function BlogDetailsPage() {
     setLoading(true)
     setError('')
     fetch(`/api/blog?slug=${params.slug}`, { cache: 'no-store' })
-      .then((res) => res.json())
-      .then((payload: BlogResponse) => {
+      .then(parseBlogResponse)
+      .then((payload) => {
         if (payload.success && payload.data) setBlog(payload.data)
-        else setError('Blog article not found.')
+        else setError(payload.message || 'Blog article not found.')
       })
-      .catch(() => setError('Failed to load this blog article.'))
+      .catch((error) => setError((error as Error).message || 'Failed to load this blog article.'))
       .finally(() => setLoading(false))
   }, [params?.slug])
 

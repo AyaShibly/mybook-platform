@@ -1,4 +1,4 @@
-﻿import Link from 'next/link'
+import Link from 'next/link'
 
 const SERVICES = [
   {
@@ -18,15 +18,24 @@ const SERVICES = [
 export default function ServicesPreview() {
   return (
     <section className="space-y-4">
-      <div className="flex items-center justify-between">
-        <h2 className="font-[var(--font-heading)] text-3xl">Platform Services</h2>
-        <Link href="/services" className="text-sm font-semibold text-[var(--accent)] hover:underline">Learn more</Link>
+      <div className="flex items-end justify-between gap-4">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--brand)]">What You Get</p>
+          <h2 className="font-[var(--font-heading)] text-3xl text-[var(--accent)] md:text-4xl">Platform Services</h2>
+        </div>
+        <Link href="/services" className="btn-secondary">
+          Learn more
+        </Link>
       </div>
 
       <div className="grid gap-4 md:grid-cols-3">
-        {SERVICES.map((service) => (
-          <article key={service.title} className="surface rounded-2xl p-5">
-            <h3 className="font-[var(--font-heading)] text-2xl font-semibold">{service.title}</h3>
+        {SERVICES.map((service, index) => (
+          <article
+            key={service.title}
+            className="surface animate-enter-up rounded-2xl p-5 transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_32px_rgba(16,20,30,0.12)]"
+            style={{ animationDelay: `${index * 120}ms` }}
+          >
+            <h3 className="font-[var(--font-heading)] text-2xl font-semibold text-[var(--accent)]">{service.title}</h3>
             <p className="mt-2 text-sm leading-6 text-[var(--text-muted)]">{service.description}</p>
           </article>
         ))}

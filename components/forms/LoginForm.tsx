@@ -81,7 +81,7 @@ export default function LoginForm() {
 
       <button
         disabled={loading}
-        className="w-full rounded-xl bg-[var(--accent)] px-4 py-2.5 font-semibold text-white transition hover:bg-[#173246] disabled:cursor-not-allowed disabled:opacity-70"
+        className="w-full rounded-xl bg-[var(--accent)] px-4 py-2.5 font-semibold text-white transition hover:bg-[#1b354c] active:bg-[#24425d] disabled:cursor-not-allowed disabled:opacity-70"
       >
         {loading ? 'Signing in...' : 'Sign in'}
       </button>

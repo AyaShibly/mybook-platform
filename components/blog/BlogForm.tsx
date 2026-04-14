@@ -1,4 +1,4 @@
-﻿'use client'
+'use client'
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
@@ -16,6 +16,23 @@ interface BlogFormProps {
   method?: 'POST' | 'PUT'
   successMessage?: string
   redirectPath?: string
+}
+
+interface BlogMutationResponse {
+  message?: string
+}
+
+async function parseBlogMutationResponse(response: Response): Promise<BlogMutationResponse> {
+  const contentType = response.headers.get('content-type') ?? ''
+  if (!contentType.includes('application/json')) {
+    const raw = await response.text()
+    if (raw.trimStart().startsWith('<!DOCTYPE')) {
+      throw new Error('Received HTML instead of API JSON. Verify /api/blog route and auth/redirects.')
+    }
+    throw new Error('Server returned an invalid response format.')
+  }
+
+  return (await response.json()) as BlogMutationResponse
 }
 
 export default function BlogForm({
@@ -48,7 +65,7 @@ export default function BlogForm({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ title, slug, excerpt, content, image }),
       })
-      const payload = await response.json()
+      const payload = await parseBlogMutationResponse(response)
       if (!response.ok) throw new Error(payload.message || 'Failed to save blog')
 
       setStatus(successMessage)
@@ -65,38 +82,38 @@ export default function BlogForm({
 
   return (
     <form onSubmit={onSubmit} className="surface space-y-4 rounded-2xl p-5">
-      <h2 className="font-[var(--font-heading)] text-2xl font-semibold">Blog Details</h2>
+      <h2 className="font-[var(--font-heading)] text-2xl font-semibold text-[var(--accent)]">Blog Details</h2>
 
       <div className="space-y-1.5">
-        <label htmlFor="blog-title" className="text-sm font-semibold text-[var(--text-muted)]">Title</label>
-        <input id="blog-title" value={title} onChange={(e) => setTitle(e.target.value)} className="w-full rounded-xl border border-[var(--line)] bg-[var(--surface)] px-3 py-2.5 outline-none focus:border-[var(--accent)]" required />
+        <label htmlFor="blog-title" className="form-label">Title</label>
+        <input id="blog-title" value={title} onChange={(e) => setTitle(e.target.value)} className="form-input" required />
       </div>
 
       <div className="space-y-1.5">
-        <label htmlFor="blog-slug" className="text-sm font-semibold text-[var(--text-muted)]">Slug (optional)</label>
-        <input id="blog-slug" value={slug} onChange={(e) => setSlug(e.target.value)} placeholder="my-blog-title" className="w-full rounded-xl border border-[var(--line)] bg-[var(--surface)] px-3 py-2.5 outline-none focus:border-[var(--accent)]" />
+        <label htmlFor="blog-slug" className="form-label">Slug (optional)</label>
+        <input id="blog-slug" value={slug} onChange={(e) => setSlug(e.target.value)} placeholder="my-blog-title" className="form-input" />
       </div>
 
       <div className="space-y-1.5">
-        <label htmlFor="blog-image" className="text-sm font-semibold text-[var(--text-muted)]">Image URL</label>
-        <input id="blog-image" value={image} onChange={(e) => setImage(e.target.value)} placeholder="https://..." className="w-full rounded-xl border border-[var(--line)] bg-[var(--surface)] px-3 py-2.5 outline-none focus:border-[var(--accent)]" required />
+        <label htmlFor="blog-image" className="form-label">Image URL</label>
+        <input id="blog-image" value={image} onChange={(e) => setImage(e.target.value)} placeholder="https://..." className="form-input" required />
       </div>
 
       <div className="space-y-1.5">
-        <label htmlFor="blog-excerpt" className="text-sm font-semibold text-[var(--text-muted)]">Excerpt</label>
-        <textarea id="blog-excerpt" value={excerpt} onChange={(e) => setExcerpt(e.target.value)} rows={3} className="w-full rounded-xl border border-[var(--line)] bg-[var(--surface)] px-3 py-2.5 outline-none focus:border-[var(--accent)]" required />
+        <label htmlFor="blog-excerpt" className="form-label">Excerpt</label>
+        <textarea id="blog-excerpt" value={excerpt} onChange={(e) => setExcerpt(e.target.value)} rows={3} className="form-textarea" required />
       </div>
 
       <div className="space-y-1.5">
-        <label htmlFor="blog-content" className="text-sm font-semibold text-[var(--text-muted)]">Content</label>
-        <textarea id="blog-content" value={content} onChange={(e) => setContent(e.target.value)} rows={8} className="w-full rounded-xl border border-[var(--line)] bg-[var(--surface)] px-3 py-2.5 outline-none focus:border-[var(--accent)]" required />
+        <label htmlFor="blog-content" className="form-label">Content</label>
+        <textarea id="blog-content" value={content} onChange={(e) => setContent(e.target.value)} rows={8} className="form-textarea" required />
       </div>
 
-      <button disabled={submitting} className="rounded-xl bg-[var(--accent)] px-4 py-2 font-semibold text-white hover:bg-[#173246] disabled:opacity-70">
+      <button disabled={submitting} className="btn-primary disabled:opacity-70">
         {submitting ? 'Saving...' : submitLabel}
       </button>
 
-      {status ? <p className={`text-sm ${isError ? 'text-red-700' : 'text-green-700'}`}>{status}</p> : null}
+      {status ? <p className={`text-sm ${isError ? 'text-[var(--danger)]' : 'text-[var(--success)]'}`}>{status}</p> : null}
     </form>
   )
 }

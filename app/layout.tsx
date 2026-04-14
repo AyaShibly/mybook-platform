@@ -24,12 +24,15 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${headingFont.variable} ${bodyFont.variable}`}>
-      <body className="min-h-screen bg-[var(--bg)] font-[var(--font-body)] text-[var(--fg)] antialiased">
+    <html lang="en" className={`${headingFont.variable} ${bodyFont.variable}`} data-scroll-behavior="smooth">
+      <body className="min-h-screen font-[var(--font-body)] text-[var(--fg)] antialiased">
         <Providers>
-          <Navbar />
-          <main className="min-h-[calc(100vh-164px)]">{children}</main>
-          <Footer />
+          <div className="relative min-h-screen">
+            <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[30rem] bg-[radial-gradient(circle_at_50%_0%,rgba(15,34,56,0.16),transparent_60%)]" />
+            <Navbar />
+            <main className="min-h-[calc(100vh-280px)] pb-8">{children}</main>
+            <Footer />
+          </div>
         </Providers>
       </body>
     </html>

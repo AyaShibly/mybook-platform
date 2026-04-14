@@ -28,13 +28,9 @@ export default function FavoriteButton({ bookId }: { bookId: string }) {
   }
 
   return (
-    <div className="surface space-y-3 rounded-2xl p-4">
-      <p className="text-sm font-semibold text-[var(--accent)]">Favorites</p>
-      <button
-        onClick={onToggle}
-        disabled={loading}
-        className="rounded-full bg-[var(--brand)] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[var(--brand-strong)]"
-      >
+    <div className="surface space-y-3 rounded-2xl p-5">
+      <p className="form-label">Favorites</p>
+      <button onClick={onToggle} disabled={loading} className="btn-primary">
         {loading ? 'Updating...' : 'Toggle Favorite'}
       </button>
       {status ? <p className="text-sm text-[var(--text-muted)]">{status}</p> : null}

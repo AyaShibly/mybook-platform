@@ -28,9 +28,7 @@ export default async function AdminDashboardPage() {
   }
 
   const permissionSet = new Set((user.permissions ?? []) as PermissionName[])
-  const visibleLinks = user.role === 'SUPER_ADMIN'
-    ? LINKS
-    : LINKS.filter((item) => permissionSet.has(item.permission))
+  const visibleLinks = user.role === 'SUPER_ADMIN' ? LINKS : LINKS.filter((item) => permissionSet.has(item.permission))
 
   return (
     <div className="space-y-4">
@@ -38,7 +36,7 @@ export default async function AdminDashboardPage() {
       <div className="grid gap-4 md:grid-cols-2">
         {visibleLinks.map((item) => (
           <Link key={item.href} href={item.href} className="surface rounded-2xl p-5 transition hover:-translate-y-0.5 hover:shadow-lg">
-            <h2 className="font-[var(--font-heading)] text-2xl font-semibold">{item.label}</h2>
+            <h2 className="font-[var(--font-heading)] text-2xl font-semibold text-[var(--accent)]">{item.label}</h2>
             <p className="mt-2 text-sm text-[var(--text-muted)]">{item.description}</p>
           </Link>
         ))}

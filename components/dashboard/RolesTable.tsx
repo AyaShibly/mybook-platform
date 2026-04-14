@@ -70,12 +70,8 @@ export default function RolesTable({ roles }: { roles: RoleRow[] }) {
         return (
           <article key={role.id} className="surface rounded-2xl border border-[var(--line)] p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 className="font-[var(--font-heading)] text-xl font-semibold">{role.name}</h3>
-              {!canEditPermissions ? (
-                <span className="rounded-full bg-[var(--surface-muted)] px-3 py-1 text-xs font-semibold text-[var(--text-muted)]">
-                  Fixed by system
-                </span>
-              ) : null}
+              <h3 className="font-[var(--font-heading)] text-xl font-semibold text-[var(--accent)]">{role.name}</h3>
+              {!canEditPermissions ? <span className="rounded-full bg-[var(--surface-muted)] px-3 py-1 text-xs font-semibold text-[var(--text-muted)]">Fixed by system</span> : null}
             </div>
 
             <p className="mt-2 text-sm text-[var(--text-muted)]">
@@ -93,17 +89,10 @@ export default function RolesTable({ roles }: { roles: RoleRow[] }) {
                   <label
                     key={permission}
                     className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-sm ${
-                      checked
-                        ? 'border-[var(--accent)] bg-[var(--surface-muted)]'
-                        : 'border-[var(--line)] bg-[var(--surface)]'
+                      checked ? 'border-[var(--accent)] bg-[var(--surface-muted)]' : 'border-[var(--line)] bg-[var(--surface)]'
                     } ${canEditPermissions ? 'cursor-pointer' : 'cursor-not-allowed opacity-60'}`}
                   >
-                    <input
-                      type="checkbox"
-                      checked={checked}
-                      disabled={!canEditPermissions}
-                      onChange={() => togglePermission(role.id, permission)}
-                    />
+                    <input type="checkbox" checked={checked} disabled={!canEditPermissions} onChange={() => togglePermission(role.id, permission)} />
                     <span>{permission}</span>
                   </label>
                 )
@@ -112,12 +101,7 @@ export default function RolesTable({ roles }: { roles: RoleRow[] }) {
 
             {canEditPermissions ? (
               <div className="mt-4 flex items-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => saveRolePermissions(role.id)}
-                  disabled={saving}
-                  className="rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-white disabled:opacity-70"
-                >
+                <button type="button" onClick={() => saveRolePermissions(role.id)} disabled={saving} className="btn-primary disabled:opacity-70">
                   {saving ? 'Saving...' : 'Save Permissions'}
                 </button>
                 {status ? <p className="text-sm text-[var(--text-muted)]">{status}</p> : null}

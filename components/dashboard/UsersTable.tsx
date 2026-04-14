@@ -1,4 +1,4 @@
-﻿'use client'
+'use client'
 
 import { useMemo, useState } from 'react'
 import EmptyState from '@/components/ui/EmptyState'
@@ -64,13 +64,13 @@ export default function UsersTable({ users, roles }: UsersTableProps) {
 
   return (
     <div className="overflow-x-auto rounded-2xl border border-[var(--line)] bg-[var(--surface)]">
-      <table className="min-w-full text-sm">
-        <thead className="bg-[var(--paper)] text-left text-[var(--text-muted)]">
+      <table className="data-table min-w-full">
+        <thead>
           <tr>
-            <th className="px-4 py-3">Name</th>
-            <th className="px-4 py-3">Email</th>
-            <th className="px-4 py-3">Current Role</th>
-            <th className="px-4 py-3">Assign Role</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Current Role</th>
+            <th>Assign Role</th>
           </tr>
         </thead>
         <tbody>
@@ -80,11 +80,11 @@ export default function UsersTable({ users, roles }: UsersTableProps) {
             const status = statusByUser[u.id]
 
             return (
-              <tr key={u.id} className="border-t border-[var(--line)] align-top">
-                <td className="px-4 py-3 font-medium">{u.name}</td>
-                <td className="px-4 py-3">{u.email}</td>
-                <td className="px-4 py-3">{u.role?.name || 'USER'}</td>
-                <td className="px-4 py-3">
+              <tr key={u.id}>
+                <td className="font-medium">{u.name}</td>
+                <td>{u.email}</td>
+                <td>{u.role?.name || 'USER'}</td>
+                <td>
                   <div className="flex flex-col gap-2">
                     <div className="flex items-center gap-2">
                       <select
@@ -93,18 +93,15 @@ export default function UsersTable({ users, roles }: UsersTableProps) {
                           const value = event.target.value
                           setSelectedRoleByUser((prev) => ({ ...prev, [u.id]: value }))
                         }}
-                        className="rounded-lg border border-[var(--line)] bg-[var(--surface)] px-2 py-1.5"
+                        className="form-select max-w-[210px]"
                       >
                         {roles.map((role) => (
-                          <option key={role.id} value={role.id}>{role.name}</option>
+                          <option key={role.id} value={role.id}>
+                            {role.name}
+                          </option>
                         ))}
                       </select>
-                      <button
-                        type="button"
-                        onClick={() => assignRole(u.id)}
-                        disabled={saving}
-                        className="rounded-lg bg-[var(--accent)] px-3 py-1.5 font-semibold text-white disabled:opacity-70"
-                      >
+                      <button type="button" onClick={() => assignRole(u.id)} disabled={saving} className="btn-primary disabled:opacity-70">
                         {saving ? 'Saving...' : 'Save'}
                       </button>
                     </div>

@@ -31,33 +31,12 @@ export default function InterestForm({ bookId }: { bookId: string }) {
   }
 
   return (
-    <form onSubmit={onSubmit} className="surface space-y-3 rounded-2xl p-4">
+    <form onSubmit={onSubmit} className="surface space-y-3 rounded-2xl p-5">
       <h3 className="font-[var(--font-heading)] text-xl font-semibold text-[var(--accent)]">Interested in this book?</h3>
-      <input
-        value={name}
-        onChange={(e) => setName(e.target.value)}
-        placeholder="Name"
-        className="w-full rounded-xl border border-[var(--line)] bg-[var(--surface)] px-3 py-2.5 outline-none transition focus:border-[var(--accent)]"
-        required
-      />
-      <input
-        type="email"
-        value={email}
-        onChange={(e) => setEmail(e.target.value)}
-        placeholder="Email"
-        className="w-full rounded-xl border border-[var(--line)] bg-[var(--surface)] px-3 py-2.5 outline-none transition focus:border-[var(--accent)]"
-        required
-      />
-      <textarea
-        value={message}
-        onChange={(e) => setMessage(e.target.value)}
-        placeholder="Message (optional)"
-        className="w-full rounded-xl border border-[var(--line)] bg-[var(--surface)] px-3 py-2.5 outline-none transition focus:border-[var(--accent)]"
-        rows={3}
-      />
-      <button className="rounded-full bg-[var(--brand)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--brand-strong)]">
-        Submit Interest
-      </button>
+      <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Name" className="form-input" required />
+      <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" className="form-input" required />
+      <textarea value={message} onChange={(e) => setMessage(e.target.value)} placeholder="Message (optional)" className="form-textarea" rows={3} />
+      <button className="btn-primary">Submit Interest</button>
       {status ? <p className="text-sm text-[var(--text-muted)]">{status}</p> : null}
     </form>
   )

@@ -1,4 +1,4 @@
-﻿'use client'
+'use client'
 
 import { useEffect, useState } from 'react'
 import DashboardHeader from '@/components/layout/DashboardHeader'
@@ -31,15 +31,13 @@ export default function SuperAdminPermissionsPage() {
 
       {loading ? <Loader label="Loading permissions..." /> : null}
 
-      {!loading && permissions.length === 0 ? (
-        <EmptyState title="No Permissions Found" description="Permissions will appear after role configuration." />
-      ) : null}
+      {!loading && permissions.length === 0 ? <EmptyState title="No Permissions Found" description="Permissions will appear after role configuration." /> : null}
 
       {!loading && permissions.length > 0 ? (
         <div className="space-y-2">
           {permissions.map((permission) => (
             <article key={permission.id} className="surface rounded-2xl p-4 text-sm">
-              <p className="font-medium">{permission.name}</p>
+              <p className="font-medium text-[var(--accent)]">{permission.name}</p>
               <p className="text-[var(--text-muted)]">Role: {permission.role?.name || '-'}</p>
             </article>
           ))}
